@@ -44,6 +44,30 @@ Reusable skills in `.claude/skills/` (also shipped by the plugin above):
 - `.claude/skills/surgical-changes`
 - `.claude/skills/goal-driven-execution`
 
+## Using these in another project (and Obsidian)
+
+Pick whichever fits — auto-loading requires the plugin or a `.claude/` copy; an
+uploaded/vault file only gives a single chat *awareness* of the skills.
+
+- **Install the plugin (auto-loads, recommended):**
+  ```
+  /plugin marketplace add stevenzap98-svg/frontline-ai
+  /plugin install frontline-ai@frontline-ai
+  ```
+- **Copy** `.claude/skills/` and `.claude/agents/` into the other project.
+- **Upload / Obsidian:** `dist/frontline-ai-skills-bundle.md` is a single
+  self-contained copy of every skill + agent. Attach it in a chat as context, or
+  drop it into an Obsidian vault (its frontmatter tags make it searchable). To
+  keep a vault in sync with this repo, open the repo as a vault or point the
+  Obsidian **Git** plugin at a clone.
+
+The bundle is **generated** — never edit it by hand. Edit the source skills/agents,
+then rebuild:
+
+```
+scripts/build-bundle.sh
+```
+
 ## Project Memory
 
 The durable, reusable memory area for future projects lives in `.claude/memory/`.
