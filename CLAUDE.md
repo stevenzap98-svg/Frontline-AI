@@ -1,3 +1,8 @@
+---
+tags: [frontline-ai, hub, memory]
+aliases: [FrontlineAI hub]
+---
+
 # FrontlineAI
 
 This is the **main hub** for FrontlineAI: it links the agents, plugins, skills, and
@@ -67,6 +72,36 @@ then rebuild:
 ```
 scripts/build-bundle.sh
 ```
+
+## Knowledge graph (Obsidian)
+
+Wikilinks so this hub shows its connections in Obsidian's **graph view**. Obsidian
+ignores dot-folders, so the real skills/agents in `.claude/` can't be graphed
+directly — the visible notes under `notes/` stand in for them and carry the links.
+
+Skills:
+
+- [[Think Before Coding]]
+- [[Simplicity First]]
+- [[Surgical Changes]]
+- [[Goal-Driven Execution]]
+
+Agents (each wired to the skills it operationalizes):
+
+- [[Planner]]
+- [[Implementer]]
+- [[Reviewer]]
+
+The `notes/` files are **generated** — never edit them by hand. Edit the source
+skill/agent, then rebuild:
+
+```
+scripts/build-obsidian-notes.sh
+```
+
+To see the graph: open this repo as an Obsidian vault (or point the Obsidian **Git**
+plugin at a clone), then open **Graph view** — `CLAUDE` sits at the center, wired to
+each skill and agent.
 
 ## Project Memory
 
